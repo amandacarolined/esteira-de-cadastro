@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Esteira de cadastro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&family=Onest:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="painel">
+    <div class="topo">
+      <div>
+        <h1>Esteira de cadastro</h1>
+        <p id="resumo" aria-live="polite"></p>
+      </div>
+      <button id="novo" type="button" aria-label="Adicionar produto">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Adicionar</span>
+      </button>
+    </div>
+    <nav aria-label="Etapas">
+      <div id="estacoes" class="estacoes"></div>
+      <div id="cinta" class="cinta"></div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="filtros">
+      <input id="busca" type="search" placeholder="Buscar" aria-label="Buscar produto ou pessoa">
+      <button id="atrasados" type="button" aria-pressed="false">Só atrasados</button>
+    </div>
+    <div id="quadro" class="quadro"></div>
+    <p class="nota">Produtos e pessoas de exemplo. O que você mudar fica salvo só neste navegador.</p>
+  </main>
+
+  <dialog id="janela" aria-labelledby="titulo-janela">
+    <form id="formulario">
+      <h2 id="titulo-janela">Adicionar produto</h2>
+      <label for="nome">Produto</label>
+      <input id="nome" required maxlength="60" autocomplete="off">
+      <label for="responsavel">Responsável</label>
+      <input id="responsavel" required maxlength="30" autocomplete="off">
+      <label for="tipo">Tipo</label>
+      <select id="tipo"></select>
+      <div class="acoes">
+        <button class="principal" type="submit">Salvar</button>
+        <button id="cancelar" type="button">Cancelar</button>
+      </div>
+      <div id="extras" class="acoes extras">
+        <button id="voltar" type="button">Voltar uma etapa</button>
+        <button id="excluir" class="perigo" type="button">Excluir</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="aviso" class="aviso" role="status" hidden>
+    <span id="aviso-texto"></span>
+    <button id="desfazer" type="button">Desfazer</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
